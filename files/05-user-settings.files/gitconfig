@@ -13,3 +13,7 @@
 	# gpgsign = true
 [color]
 	ui = auto
+[pager]
+	branch = false
+[safe]
+	directory = /usr/ports
