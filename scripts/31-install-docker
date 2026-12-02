@@ -190,10 +190,12 @@ if [ -d "/etc/docker" ] && [ ! -e "/etc/docker/daemon.json" ] ; then
    # Since all systems have the same network, it interferes with SCTP.
    # SCTP assumes that source and destination host are the same => ABORT
    # Solution: Creating a /26 network with random link-local IPv4 address.
-   network="169.254.$(( 1 + (RANDOM % 253) )).$(( ((RANDOM % 4) << 6) + 1 ))/26"
+   network4="169.254.$(( 1 + (RANDOM % 253) )).$(( ((RANDOM % 4) << 6) + 1 ))/26"
+   network6="$(LANG=C subnetcalc fd00::/64 -uniquelocalhq | grep "^Address" | head -n1 | sed -e 's/.*=[[:space:]]*//')"
    ( cat <<EOF
 {
-  "bip": "${network}",
+  "bip": "${network4}",
+  "fixed-cidr-v6": "${network6}/64",
   "ipv6": true
 }
 EOF
