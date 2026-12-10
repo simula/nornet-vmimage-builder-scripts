@@ -110,6 +110,23 @@ if [ -f /tmp/installtmp/configuration-files/gdbinit ] ; then
 fi
 if [ -f /tmp/installtmp/configuration-files/gitconfig ] ; then
    cp /tmp/installtmp/configuration-files/gitconfig "${skelDirectory}/${skelDotPrefix}gitconfig"
+   if [ "${ID}" == "freebsd" ]  ; then
+      echo >"${skelDirectory}/${skelDotPrefix}gitconfig" <<EOF
+[safe]
+        directory = /usr/ports
+        directory = /usr/src
+EOF
+   elif [ "${ID}" == "netbsd" ]  ; then
+      echo >"${skelDirectory}/${skelDotPrefix}gitconfig" <<EOF
+[safe]
+        directory = /usr/pkgsrc
+EOF
+   elif [ "${ID}" == "openbsd" ]  ; then
+      echo >"${skelDirectory}/${skelDotPrefix}gitconfig" <<EOF
+[safe]
+        directory = /usr/ports
+EOF
+   fi
 fi
 
 if [ "${UNAME}" == "Linux" ] ; then
