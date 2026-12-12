@@ -31,8 +31,8 @@
 
 {
   // ====== ISO settings ====================================================
-  "iso_url": "https://download.freebsd.org/releases/ISO-IMAGES/15.2/FreeBSD-15.2-RC2-amd64-disc1.iso",
-  "iso_checksum": "sha512:68db3a10e37f3508d6b73a1d4a833c64278f80e17a906184bd116d3b38a9f2d603d360d933da2c9063dd2fe25a5242e16e54a1f548e284c838497a40842c175a",
+  "iso_url": "https://download.freebsd.org/ftp/releases/ISO-IMAGES/15.2/FreeBSD-15.2-RELEASE-amd64-disc1.iso",
+  "iso_checksum": "sha512:4504eb0b52a5a7532d7faccb619462e7b9131e8f070cf0f98b7cd0ad38bf68ddfe90a6948d3c3b7a2e6db964242a7daa3028781c51314f1ce5244a80187d53e1",
   "ssh_username": "{{user `user_name`}}",
   "ssh_password": "{{user `user_password`}}",
   "ssh_pty": true,
