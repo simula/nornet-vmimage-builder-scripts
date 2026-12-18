@@ -528,7 +528,7 @@ elif [ "${ID}" == "netbsd" ] ; then
    mkdir -p /root/src
    cd /root/src
    if ! command -v print-utf8 >/dev/null ; then
-      pkgin -y install cmake pkgconf  gcc-14 getopt figlet gettext mbuffer ossp-uuid pwgen
+      pkgin -y install cmake pkgconf  gcc14 getopt figlet gettext mbuffer ossp-uuid pwgen
       clone-or-update system-tools https://dreibh@github.com/dreibh/system-tools
       ( cd /root/src/system-tools && PATH="/usr/pkg/gcc14/bin:$PATH" ./autogen.sh -- -DWITH_CONFIGURE_GRUB=OFF -DWITH_GIMP_SCRIPTS=OFF -DWITH_GIMP_SCRIPTS_EXAMPLES=OFF && make install )
    fi
